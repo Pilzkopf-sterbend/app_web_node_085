@@ -1,69 +1,263 @@
-# 📦 APP WEB NODE Programación de Software 3236085
+# 🚀 API REST - Usuarios y Productos
 
-Proyecto fullstack básico con **Node.js**, **Express**, **MongoDB** , diseñado para gestionar empleados mediante una **API RESTful** con operaciones CRUD (Crear, Leer, Actualizar y Eliminar).
+Este proyecto es una **API REST desarrollada con Node.js, Express y MongoDB**, que permite la gestión de **usuarios** (registro, login y CRUD) y **productos** (CRUD completo).
+
+Está pensada como backend para aplicaciones frontend (Angular, React, etc.) y como proyecto académico/práctico para aprender arquitectura REST.
 
 ---
 
-## 📁 Estructura del Proyecto.
+## 🛠️ Tecnologías utilizadas
 
-```
-app_web_node/
-│
-├── backend/                        # Servidor con Node.js + Express + MongoDB
-│   ├── controllers/
-│   │   └── empleado.controller.js   # Lógica de negocio de empleados
-│   ├── models/
-│   │   └── empleado.js              # Esquema de Mongoose
-│   ├── routes/
-│   │   └── empleado.route.js        # Rutas REST del recurso empleado
-│   ├── database.js                  # Conexión a MongoDB
-│   └── index.js                     # Punto de entrada del servidor
-```
+- **Node.js**
+- **Express**
+- **MongoDB**
+- **Mongoose**
+- **bcryptjs** (encriptación de contraseñas)
+- **cors**
+- **morgan**
+- **nodemon** (desarrollo)
+
 ---
 
-## 🚀 Instalación y Ejecución
-
-### 🔹 Backend (Node.js + Express + MongoDB)
-
-1. Clona el repositorio:
+## 📁 Estructura del proyecto
 
 ```bash
-git clone https://github.com/candesjara/app_web_node_085.git
-cd app_web_node/backend
+BACKEND/
+│
+├── products/
+│   ├── controllers/
+│   │   └── producto.controller.js
+│   ├── models/
+│   │   └── producto.js
+│   └── routes/
+│       └── producto.routes.js
+│
+├── users/
+│   ├── controllers/
+│   │   ├── auth.controller.js
+│   │   └── usuario.controller.js
+│   ├── models/
+│   │   └── usuario.js
+│   └── routes/
+│       ├── auth.routes.js
+│       └── usuario.routes.js
+│
+├── database.js
+├── index.js
+├── package.json
+└── README.md
 ```
 
-2. Instala las dependencias:
+---
+
+## 🔌 Conexión a la base de datos
+
+La conexión a MongoDB se realiza en el archivo:
+
+```bash
+BACKEND/database.js
+```
+
+Ejemplo:
+
+```js
+const mongoose = require('mongoose');
+
+const URI = 'mongodb://localhost:27017/app_web_node_085';
+
+mongoose.connect(URI)
+  .then(() => console.log('✅ Base de datos conectada'))
+  .catch(err => console.error('❌ Error DB:', err));
+
+module.exports = mongoose;
+```
+
+> 📌 MongoDB crea la base de datos y colecciones **automáticamente cuando se insertan datos**.
+
+---
+
+## ▶️ Instalación y ejecución
+
+### 1️⃣ Instalar dependencias
 
 ```bash
 npm install
 ```
 
-3. Verifica que tu MongoDB esté corriendo en `mongodb://localhost:27017`.
-
-4. Ejecuta el servidor:
+### 2️⃣ Ejecutar el servidor
 
 ```bash
 npm run dev
 ```
-## 📡 Endpoints de la API
 
-| Método | Ruta                  | Acción                          |
-|--------|-----------------------|----------------------------------|
-| GET    | `/api/empleados`      | Obtener todos los empleados      |
-| POST   | `/api/empleados`      | Crear un nuevo empleado          |
-| GET    | `/api/empleados/:id`  | Obtener un empleado por ID       |
-| PUT    | `/api/empleados/:id`  | Actualizar un empleado por ID    |
-| DELETE | `/api/empleados/:id`  | Eliminar un empleado por ID      |
+El servidor se inicia en:
+
+```
+http://localhost:3000
+```
 
 ---
 
-## 🧰 Tecnologías utilizadas
+## 🔐 Endpoints de Autenticación
 
-### Backend:
-- [Node.js](https://nodejs.org/)
-- [Express](https://expressjs.com/)
-- [MongoDB](https://www.mongodb.com/)
-- [Mongoose](https://mongoosejs.com/)
-- [Morgan](https://www.npmjs.com/package/morgan)
-- [CORS](https://www.npmjs.com/package/cors)
-- [Nodemon](https://www.npmjs.com/package/nodemon)
+### 🔸 Registrar usuario
+
+**POST**
+```
+/api/auth/register
+```
+
+Body (JSON):
+```json
+{
+ "nombre": "Camisa",
+  "descripcion": " Roja",
+  "categoria": "Ropa",
+  "precio": 3333,
+}
+```
+
+---
+
+### 🔸 Login
+
+**POST**
+```
+/api/auth/login
+```
+
+Body (JSON):
+```json
+{
+  "email": "carlos@gmail.com",
+  "password": "123456"
+}
+```
+
+---
+
+## 👤 Endpoints de Usuarios
+
+### Obtener todos los usuarios
+
+**GET**
+```
+/api/users
+```
+
+### Obtener usuario por ID
+
+**GET**
+```
+/api/users/:id
+```
+
+### Crear usuario
+
+**POST**
+```
+/api/users
+```
+
+### Actualizar usuario
+
+**PUT**
+```
+/api/users/:id
+```
+
+### Eliminar usuario
+
+**DELETE**
+```
+/api/users/:id
+```
+
+---
+
+## 📦 Endpoints de Productos
+
+### Obtener todos los productos
+
+**GET**
+```
+/api/products
+```
+
+### Obtener producto por ID
+
+**GET**
+```
+/api/products/:id
+```
+
+### Crear producto
+
+**POST**
+```
+/api/products
+```
+
+Body (JSON ejemplo):
+```json
+{
+  "nombre": "Laptop Gamer",
+  "precio": 3500,
+  "descripcion": "RTX 4060"
+}
+```
+
+### Actualizar producto
+
+**PUT**
+```
+/api/products/:id
+```
+
+### Eliminar producto
+
+**DELETE**
+```
+/api/products/:id
+```
+
+---
+
+## 🧪 Pruebas
+
+Las pruebas de la API se pueden realizar con:
+
+- **Postman**
+- **Insomnia**
+
+Recuerda usar:
+
+```
+Headers:
+Content-Type: application/json
+```
+
+---
+
+## ⚠️ Errores comunes
+
+- **404 Not Found** → Ruta incorrecta
+- **500 Internal Server Error** → Error en controlador o modelo
+- **Usuario ya existe** → Email duplicado
+
+Revisa siempre la consola del backend para más detalles.
+
+---
+
+## 📌 Notas finales
+
+- La API sigue el patrón **MVC (Modelo - Controlador - Rutas)**
+- Las contraseñas se almacenan **encriptadas**
+- No se usan tokens (JWT) por ahora
+
+---
+
+## ✍️ Autor
+
+Proyecto desarrollado como práctica de **API REST con Node.js y MongoDB**.
+--

@@ -2,13 +2,14 @@
  * Archivo de conexión a la base de datos MongoDB usando Mongoose.
  * 
  * Este módulo establece la conexión entre la aplicación backend y 
- * la base de datos local llamada "empleados".
+ * la base de datos local llamada "usuarios y productos".
  */
 
 const mongoose = require('mongoose'); // Importamos el ODM Mongoose para trabajar con MongoDB
 
 // URI de conexión a la base de datos (en este caso, una base local llamada 'empleados')
-const URI = 'mongodb://localhost:27017/empleados';
+const URI = 'mongodb://localhost:27017/app_web_085';
+
 
 // Conexión a MongoDB
 mongoose.connect(URI)

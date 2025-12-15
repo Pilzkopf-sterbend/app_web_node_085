@@ -1,4 +1,5 @@
 
+
 /**
  * Archivo principal del servidor backend.
  * 
@@ -16,6 +17,7 @@ const { mongoose } = require('./database');
 // -----------------------------------
 // Configuraciones del servidor
 // -----------------------------------
+
 
 // Definición del puerto donde se ejecutará el servidor
 // Si existe una variable de entorno llamada PORT, se usará esa. Si no, por defecto será 3000.
@@ -37,9 +39,12 @@ app.use(cors({ origin: 'http://localhost:3001' }));
 // -----------------------------------
 // Rutas del servidor
 // -----------------------------------
+app.use('/api/users', require('./BACKEND/users/routes/usuario.routes.js'));
+app.use('/api/auth', require('./BACKEND/users/routes/auth.routes.js'));
+app.use('/api/products', require('./BACKEND/products/routes/producto.routes.js'));
 
 // Se define el prefijo '/api/empleados' y se le asocian las rutas del archivo empleado.route.js
-app.use('/api/empleados', require('./routes/empleado.routes'));
+
 
 // -----------------------------------
 // Inicio del servidor
